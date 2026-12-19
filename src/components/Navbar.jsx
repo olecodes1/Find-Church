@@ -35,11 +35,6 @@ export default function Navbar() {
             <li className="nav-item">
               <NavLink to="/dashboard" className={linkClass} onClick={close}>Dashboard</NavLink>
             </li>
-            <li className="nav-item">
-              <NavLink to="/admin" className={({ isActive }) => `nav-link fw-semibold text-warning ${isActive ? 'active' : ''}`} onClick={close}>
-                <i className="bi bi-shield-lock me-1"></i>Admin Portal
-              </NavLink>
-            </li>
             <li className="nav-item d-flex align-items-center ms-lg-2 my-2 my-lg-0">
               {auth.authenticated ? (
                 <button type="button" className="btn btn-sm btn-glass-light rounded-pill px-3 fw-semibold" onClick={handleSignOut}>
