@@ -1,0 +1,433 @@
+/* Liquid-glass theme layer. Loaded after styles.css.
+   Keeps the same layout and classes; changes surfaces, depth and colour. */
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-bg-strong: rgba(255, 255, 255, 0.74);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-stroke: rgba(18, 74, 40, 0.1);
+    --glass-shadow: 0 8px 32px rgba(17, 45, 30, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    --glass-blur: blur(20px) saturate(165%);
+    --forest-glass: linear-gradient(135deg, rgba(34, 139, 34, 0.9) 0%, rgba(16, 94, 52, 0.9) 100%);
+}
+
+body {
+    background-color: #eef5ef;
+    background-image:
+        radial-gradient(58% 65% at 8% 8%, rgba(34, 139, 34, 0.22) 0%, rgba(34, 139, 34, 0) 62%),
+        radial-gradient(48% 55% at 95% 12%, rgba(13, 148, 136, 0.2) 0%, rgba(13, 148, 136, 0) 60%),
+        radial-gradient(52% 60% at 82% 92%, rgba(180, 140, 40, 0.16) 0%, rgba(180, 140, 40, 0) 62%),
+        radial-gradient(45% 50% at 12% 88%, rgba(46, 139, 87, 0.18) 0%, rgba(46, 139, 87, 0) 60%),
+        linear-gradient(180deg, #f4faf5 0%, #e8f2ec 55%, #eef3e6 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+}
+
+/* ---------- Glass surfaces ---------- */
+.card,
+.feature-card,
+.conference-card,
+.church-card,
+.stat-card,
+.accordion-item,
+.list-group-item {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+    border-radius: 18px;
+}
+
+.church-card,
+.conference-card,
+.feature-card,
+.stat-card {
+    transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.church-card:hover,
+.conference-card:hover,
+.feature-card:hover,
+.stat-card:hover {
+    background: var(--glass-bg-strong) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(17, 45, 30, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+.card-header {
+    background: rgba(255, 255, 255, 0.42) !important;
+    border-bottom: 1px solid var(--glass-stroke) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Green glass headers */
+.navbar-dark,
+.hero-section,
+.dashboard-header,
+.conference-card .card-header,
+.church-card .church-header,
+.modal-header.bg-success {
+    background: var(--forest-glass) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.navbar-dark {
+    background: linear-gradient(135deg, rgba(26, 110, 56, 0.82) 0%, rgba(12, 78, 45, 0.86) 100%) !important;
+    box-shadow: 0 6px 24px rgba(10, 50, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+
+.hero-section {
+    background:
+        radial-gradient(60% 90% at 15% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 60%),
+        radial-gradient(50% 80% at 88% 85%, rgba(255, 220, 120, 0.22) 0%, rgba(255, 220, 120, 0) 65%),
+        var(--forest-glass) !important;
+    padding: 92px 0 104px;
+    border-radius: 0 0 32px 32px;
+    margin-bottom: 0;
+}
+
+.conference-card .card-header,
+.church-card .church-header {
+    border-radius: 17px 17px 0 0;
+}
+
+/* Auth screen */
+.auth-page {
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.66) !important;
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+}
+
+.auth-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    border-radius: 20px;
+    background: var(--forest-glass);
+    box-shadow: 0 10px 24px rgba(20, 100, 50, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Feature icons: glass badge */
+.feature-icon {
+    width: 72px;
+    height: 72px;
+    line-height: 72px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.14), rgba(13, 148, 136, 0.14));
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 8px 22px rgba(34, 139, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* ---------- Background utility overrides ---------- */
+.bg-white {
+    background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.bg-light {
+    background: rgba(255, 255, 255, 0.4) !important;
+}
+
+.conferences-section.bg-light,
+header.bg-light,
+section.bg-light {
+    background: transparent !important;
+}
+
+footer.bg-dark {
+    background: linear-gradient(135deg, rgba(21, 68, 42, 0.9) 0%, rgba(14, 42, 30, 0.94) 100%) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.form-select,
+.input-group-text {
+    background-color: rgba(255, 255, 255, 0.66) !important;
+    border-color: rgba(18, 74, 40, 0.14) !important;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 2px rgba(17, 45, 30, 0.04);
+    color: #21352a;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(34, 139, 34, 0.5) !important;
+    box-shadow: 0 0 0 0.22rem rgba(34, 139, 34, 0.16);
+}
+
+.input-group > .input-group-text {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group > .form-control {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.94), rgba(20, 106, 58, 0.94)) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 6px 18px rgba(20, 100, 50, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, rgba(28, 118, 38, 0.98), rgba(16, 88, 48, 0.98)) !important;
+    transform: translateY(-1px);
+}
+
+.btn-light {
+    background: rgba(255, 255, 255, 0.82) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(10, 45, 25, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-glass-light {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-glass-light:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.btn-outline-secondary,
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-danger {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+}
+
+.btn-group > .btn {
+    border-radius: 10px;
+}
+
+/* ---------- Tabs ---------- */
+.nav-pills {
+    background: rgba(255, 255, 255, 0.48) !important;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow);
+    gap: 6px;
+}
+
+.nav-pills .nav-link {
+    border-radius: 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-pills .nav-link:not(.active):hover {
+    background: rgba(34, 139, 34, 0.1);
+    color: var(--forest-dark);
+}
+
+.nav-pills .nav-link.active {
+    background: var(--forest-glass) !important;
+    box-shadow: 0 6px 16px rgba(20, 100, 50, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Tables ---------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #26352c;
+    margin-bottom: 0;
+}
+
+.table-light,
+.table thead th {
+    --bs-table-bg: transparent;
+    background: transparent !important;
+    color: #4f6457 !important;
+    border-bottom: 1px solid rgba(18, 74, 40, 0.14) !important;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid rgba(18, 74, 40, 0.07);
+}
+
+.table-hover tbody tr:hover {
+    --bs-table-bg: rgba(34, 139, 34, 0.07);
+    background-color: rgba(34, 139, 34, 0.07) !important;
+}
+
+.table-responsive {
+    border-radius: 14px;
+}
+
+/* ---------- Accordion / tree ---------- */
+.accordion-item {
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.42) !important;
+}
+
+.accordion-button {
+    background: transparent !important;
+    color: #21352a;
+}
+
+.accordion-button:not(.collapsed) {
+    background: rgba(34, 139, 34, 0.09) !important;
+    color: var(--forest-dark);
+    box-shadow: inset 0 -1px 0 rgba(18, 74, 40, 0.08);
+}
+
+.accordion-body {
+    background: rgba(255, 255, 255, 0.32) !important;
+}
+
+.list-group-item {
+    background: rgba(255, 255, 255, 0.36) !important;
+    border-color: rgba(18, 74, 40, 0.07) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* ---------- Modals, alerts, loading ---------- */
+.modal-content {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 20px;
+    box-shadow: 0 24px 64px rgba(10, 40, 25, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+}
+
+.modal-backdrop.fade.show {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background-color: rgba(12, 32, 22, 0.45);
+    opacity: 1 !important;
+}
+
+.modal-header.bg-success {
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-footer.bg-light {
+    background: rgba(255, 255, 255, 0.45) !important;
+    border-top: 1px solid rgba(18, 74, 40, 0.08);
+}
+
+.alert {
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(17, 45, 30, 0.14);
+    color: #21352a;
+}
+
+.alert-success {
+    border-left: 4px solid #228b22 !important;
+}
+
+.alert-danger {
+    border-left: 4px solid #dc3545 !important;
+}
+
+.loading-overlay {
+    background: rgba(235, 245, 238, 0.55);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+.loading-overlay > div {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Pills and badges ---------- */
+.distance-pill {
+    background: rgba(34, 139, 34, 0.12);
+    border: 1px solid rgba(34, 139, 34, 0.22);
+    backdrop-filter: blur(6px);
+}
+
+.badge.bg-success.bg-opacity-10 {
+    background-color: rgba(34, 139, 34, 0.13) !important;
+    border-color: rgba(34, 139, 34, 0.25) !important;
+}
+
+.badge.bg-secondary.bg-opacity-10 {
+    background-color: rgba(70, 90, 80, 0.12) !important;
+    border-color: rgba(70, 90, 80, 0.2) !important;
+}
+
+/* ---------- Map containers ---------- */
+#main-map,
+#church-modal-map {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 24px rgba(17, 45, 30, 0.12);
+    border-radius: 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0 74px;
+        border-radius: 0 0 24px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .church-card,
+    .conference-card,
+    .feature-card,
+    .stat-card {
+        transition: none;
+    }
+}
