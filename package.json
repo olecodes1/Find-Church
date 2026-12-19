@@ -1,0 +1,29 @@
+{
+  "name": "find-church",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "19th Episcopal District YPD — Church Locator & Affiliation App (React + Vercel + Neon Postgres)",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "seed": "node scripts/seed.mjs",
+    "build:seed": "node scripts/build-seed.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "chart.js": "^4.4.7",
+    "leaflet": "^1.9.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7",
+    "vercel": "^39.2.2"
+  }
+}
