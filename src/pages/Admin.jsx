@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, jsonRequest } from '../api.js';
 import { useUI, Modal } from '../ui.jsx';
+import { useAuth } from '../auth.jsx';
+import AdminAuth from '../components/AdminAuth.jsx';
 
 const emptyChurchForm = {
   church_id: '',
@@ -12,6 +14,7 @@ const emptyChurchForm = {
   pastor_name: '',
   contact_phone: '',
   contact_email: '',
+  members: '',
   address: '',
   city: '',
   province: '',
@@ -36,8 +39,9 @@ const emptyAreaForm = {
   area_director_name: '',
 };
 
-export default function Admin() {
+function AdminPortal() {
   const { showAlert, showLoading } = useUI();
+  const auth = useAuth();
 
   const [activeTab, setActiveTab] = useState('churches');
   const [data, setData] = useState({ conferences: [], areas: [], churches: [] });
@@ -118,6 +122,7 @@ export default function Admin() {
         pastor_name: church.pastor_name || '',
         contact_phone: church.contact_phone || '',
         contact_email: church.contact_email || '',
+        members: church.members ?? '',
         address: church.address || '',
         city: church.city || '',
         province: church.province || '',
@@ -148,6 +153,7 @@ export default function Admin() {
       pastor_name: churchForm.pastor_name.trim() || null,
       contact_phone: churchForm.contact_phone.trim() || null,
       contact_email: churchForm.contact_email.trim() || null,
+      members: churchForm.members === '' ? null : parseInt(churchForm.members, 10),
       address: churchForm.address.trim() || null,
       city: churchForm.city.trim() || null,
       province: churchForm.province.trim() || null,
@@ -307,9 +313,17 @@ export default function Admin() {
                 <p className="mb-0 mt-1 opacity-75 small">Manage Churches, Presiding Elder Areas, Conferences, and District Leadership</p>
               </div>
             </div>
-            <div className="d-flex gap-2">
+            <div className="d-flex gap-2 align-items-center">
+              {auth.user && (
+                <span className="small opacity-75 d-none d-md-inline">
+                  <i className="bi bi-person-circle me-1"></i>{auth.user.username}
+                </span>
+              )}
               <button type="button" className="btn btn-light btn-sm rounded-pill px-3 fw-semibold shadow-sm" onClick={loadAll}>
                 <i className="bi bi-arrow-clockwise me-1"></i> Refresh Data
+              </button>
+              <button type="button" className="btn btn-outline-light btn-sm rounded-pill px-3 fw-semibold" onClick={() => auth.logout()}>
+                <i className="bi bi-box-arrow-right me-1"></i> Sign out
               </button>
             </div>
           </div>
@@ -385,13 +399,14 @@ export default function Admin() {
                       <th>Conference &amp; Area</th>
                       <th>City &amp; Location</th>
                       <th>Leadership &amp; Pastor</th>
+                      <th className="text-center">Members</th>
                       <th className="text-center">Status</th>
                       <th className="text-end pe-3">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredChurches.length === 0 && (
-                      <tr><td colSpan="7" className="text-center py-4 text-muted">No churches found.</td></tr>
+                      <tr><td colSpan="8" className="text-center py-4 text-muted">No churches found.</td></tr>
                     )}
                     {filteredChurches.map((c) => {
                       const status = c.status || 'active';
@@ -426,6 +441,9 @@ export default function Admin() {
                                 <span className="text-muted fst-italic">Not assigned</span>
                               )}
                             </div>
+                          </td>
+                          <td className="text-center">
+                            {c.members !== null && c.members !== undefined ? <strong>{c.members}</strong> : <span className="text-muted">—</span>}
                           </td>
                           <td className="text-center">
                             <span className={`badge ${isActive ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-25' : 'bg-secondary text-white'} rounded-pill px-2 py-1`}>{status}</span>
@@ -642,6 +660,10 @@ export default function Admin() {
                 <label htmlFor="form-church-email" className="form-label fw-semibold small">Contact Email</label>
                 <input type="email" className="form-control" id="form-church-email" placeholder="e.g. church@ame19.org" value={churchForm.contact_email} onChange={(e) => updateChurch('contact_email', e.target.value)} />
               </div>
+              <div className="col-md-4">
+                <label htmlFor="form-church-members" className="form-label fw-semibold small">Members</label>
+                <input type="number" min="0" className="form-control" id="form-church-members" placeholder="e.g. 24" value={churchForm.members} onChange={(e) => updateChurch('members', e.target.value)} />
+              </div>
               <div className="col-md-12">
                 <label htmlFor="form-church-address" className="form-label fw-semibold small">Full Physical Address</label>
                 <input type="text" className="form-control" id="form-church-address" placeholder="e.g. 12 Church Street, Soweto, Gauteng" value={churchForm.address} onChange={(e) => updateChurch('address', e.target.value)} />
@@ -765,5 +787,13 @@ export default function Admin() {
         </Modal>
       )}
     </>
+  );
+}
+
+export default function Admin() {
+  return (
+    <AdminAuth>
+      <AdminPortal />
+    </AdminAuth>
   );
 }

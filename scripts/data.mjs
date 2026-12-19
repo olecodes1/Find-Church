@@ -183,11 +183,141 @@ function enrichChurch(c) {
   };
 }
 
+const LOCAL_RECORDS_FILE = 'database/local_church_records.txt';
+const LOCAL_CONFERENCE_HEADS = {
+  'Orangia Conference': 'Orangia Conference',
+  'East Conference': 'East Conference',
+  'Natal Conference': 'Natal Conference',
+  'West Conference': 'West Conference',
+  'Mokone': 'Mangena Maake Mokone Memorial Conference',
+};
+
+function parseLocalRecords() {
+  let txt;
+  try {
+    txt = readFileSync(resolve(root, LOCAL_RECORDS_FILE), 'utf8');
+  } catch {
+    return null;
+  }
+  const recs = {};
+  let current = null;
+  for (const line of txt.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (LOCAL_CONFERENCE_HEADS[trimmed]) {
+      current = LOCAL_CONFERENCE_HEADS[trimmed];
+      recs[current] = [];
+      continue;
+    }
+    if (!current || !trimmed) continue;
+    const cells = line.split('\t').map((c) => c.trim());
+    for (let i = 0; i < cells.length; i++) {
+      if (!cells[i] || /^\d+$/.test(cells[i]) || /^[^A-Za-z0-9]+$/.test(cells[i])) continue;
+      const name = cells[i].replace(/\uFFFD/g, '').trim();
+      const next = cells[i + 1];
+      if (name && next !== undefined && /^\d+$/.test(next.trim())) {
+        recs[current].push({ name, members: Number(next.trim()) });
+        i++;
+      }
+    }
+  }
+  return recs;
+}
+
+const normName = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+function levenshtein(a, b) {
+  const m = a.length;
+  const n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+/**
+ * Merge the local church records list (the current truth) into the parsed
+ * dump rows. Names, member counts and the set of churches come from the list.
+ * Areas and location details are kept from the best matching old row.
+ */
+function mergeLocalRecords(conferences, churches) {
+  const local = parseLocalRecords();
+  if (!local) return churches;
+
+  const confByName = new Map(conferences.map((c) => [c.conference_name, c]));
+  const merged = [];
+  let nextId = 1;
+
+  for (const [confName, records] of Object.entries(local)) {
+    const conf = confByName.get(confName);
+    if (!conf) continue;
+    const confId = Number(conf.conference_id);
+    const pool = churches.filter((c) => Number(c.conference_id) === confId);
+    const used = new Set();
+    const seen = new Set();
+
+    for (const rec of records) {
+      const key = normName(rec.name);
+      // Drop exact repeats from the sheet (same name and count), e.g. Mount Zion.
+      const uniqueKey = `${key}:${rec.members}`;
+      if (seen.has(uniqueKey)) continue;
+      seen.add(uniqueKey);
+      let match = pool.find((c) => !used.has(c) && normName(c.local_church_name) === key);
+      let bestScore = match ? 0 : Infinity;
+      if (!match) {
+        for (const c of pool) {
+          const score = levenshtein(key, normName(c.local_church_name));
+          if (score < bestScore) { bestScore = score; match = c; }
+        }
+        // Only reuse an old row's area when the names are close enough.
+        if (bestScore > 6) match = null;
+      }
+      if (match) {
+        used.add(match);
+        merged.push({ ...match, local_church_name: rec.name, members: rec.members });
+      } else {
+        const near = pool.find((c) => !used.has(c)) || pool[0];
+        const base = near
+          ? { ...near, local_church_name: rec.name }
+          : buildEmptyChurch(confId, rec.name);
+        if (base.area_id == null && pool[0]) base.area_id = pool[0].area_id;
+        merged.push(enrichChurch({ ...base, members: rec.members }));
+      }
+    }
+  }
+
+  return merged.map((c) => ({ ...c, church_id: nextId++ }));
+}
+
+function buildEmptyChurch(confId, name) {
+  return {
+    church_id: 0,
+    district_id: 19,
+    conference_id: confId,
+    area_id: null,
+    local_church_name: name,
+    local_church_president_name: null,
+    local_church_director_name: null,
+    status: 'active',
+    created_at: new Date().toISOString(),
+  };
+}
+
 export function buildDataset() {
   const sql = readFileSync(resolve(root, 'database/full_setup.sql'), 'utf8');
   const conferences = parseTable(sql, 'conferences');
   const provinces = parseTable(sql, 'conference_provinces');
   const areas = parseTable(sql, 'areas');
-  const churches = parseTable(sql, 'churches').map(enrichChurch);
+  const churches = mergeLocalRecords(conferences, parseTable(sql, 'churches').map(enrichChurch));
   return { conferences, provinces, areas, churches };
 }

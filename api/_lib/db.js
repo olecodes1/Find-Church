@@ -27,5 +27,11 @@ export function dbErrorResponse(error, res) {
   if (error.code === '23505') {
     return res.status(409).json({ error: 'A record with these details already exists.' });
   }
+  if (error.code === '23514') {
+    return res.status(400).json({ error: 'One of the values is not allowed.' });
+  }
+  if (error.code === '42P01') {
+    return res.status(500).json({ error: 'The database tables do not exist yet. Run `npm run seed` to create them and load the data.' });
+  }
   return res.status(500).json({ error: error.message || 'Database error' });
 }

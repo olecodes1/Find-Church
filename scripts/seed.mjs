@@ -75,7 +75,7 @@ await insertRows('areas',
   ['area_id', 'district_id', 'conference_id', 'area_name', 'area_president_name', 'area_director_name', 'created_at'],
   dataset.areas);
 await insertRows('churches',
-  ['church_id', 'district_id', 'conference_id', 'area_id', 'local_church_name', 'local_church_president_name', 'local_church_director_name', 'address', 'city', 'province', 'latitude', 'longitude', 'pastor_name', 'contact_phone', 'contact_email', 'status', 'created_at'],
+  ['church_id', 'district_id', 'conference_id', 'area_id', 'local_church_name', 'local_church_president_name', 'local_church_director_name', 'address', 'city', 'province', 'latitude', 'longitude', 'pastor_name', 'contact_phone', 'contact_email', 'members', 'status', 'created_at'],
   dataset.churches);
 
 for (const [table, col] of [['conferences', 'conference_id'], ['areas', 'area_id'], ['churches', 'church_id']]) {

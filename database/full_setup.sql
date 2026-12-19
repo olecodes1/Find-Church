@@ -126,7 +126,7 @@ INSERT INTO `areas` (`area_id`, `district_id`, `conference_id`, `area_name`, `ar
 (13, 19, 2, '10', NULL, NULL, '2026-08-12 09:25:07'),
 (14, 19, 2, '11', NULL, NULL, '2026-08-12 09:25:07');
 
--- Orangia Conference (conference_id = 3) - 7 areas
+-- Orangia Conference (conference_id = 3) - 8 areas
 INSERT INTO `areas` (`area_id`, `district_id`, `conference_id`, `area_name`, `area_president_name`, `area_director_name`, `created_at`) VALUES
 (15, 19, 3, '1',  NULL, NULL, '2026-08-12 09:25:07'),
 (16, 19, 3, '2',  NULL, NULL, '2026-08-12 09:25:07'),
@@ -134,7 +134,8 @@ INSERT INTO `areas` (`area_id`, `district_id`, `conference_id`, `area_name`, `ar
 (18, 19, 3, '4',  NULL, NULL, '2026-08-12 09:25:07'),
 (19, 19, 3, '6',  NULL, NULL, '2026-08-12 09:25:07'),
 (20, 19, 3, '8',  NULL, NULL, '2026-08-12 09:25:07'),
-(21, 19, 3, '9',  NULL, NULL, '2026-08-12 09:25:07');
+(21, 19, 3, '9',  NULL, NULL, '2026-08-12 09:25:07'),
+(46, 19, 3, '5',  NULL, NULL, '2026-08-12 09:25:07');
 
 -- Mokone Memorial Conference (conference_id = 4) - 13 areas
 INSERT INTO `areas` (`area_id`, `district_id`, `conference_id`, `area_name`, `area_president_name`, `area_director_name`, `created_at`) VALUES

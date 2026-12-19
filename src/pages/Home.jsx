@@ -23,7 +23,7 @@ export default function Home() {
           </span>
           <h1 className="display-4 fw-bold mb-3">Find Your AME Church Family</h1>
           <p className="lead mx-auto mb-4" style={{ maxWidth: 750 }}>
-            Browse local churches across 5 Conferences, 45 Areas, and congregations throughout the 19th Episcopal District.
+            Browse local churches across 5 Conferences, 46 Areas, and congregations throughout the 19th Episcopal District.
           </p>
           <div className="d-flex justify-content-center gap-3 flex-wrap">
             <Link to="/find-church" className="btn btn-light btn-lg px-4 fw-semibold shadow">

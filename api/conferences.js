@@ -1,5 +1,6 @@
 import { query, dbErrorResponse } from './_lib/db.js';
 import { json, error, handleOptions, getInput, clean, toIntOrNull, first } from './_lib/http.js';
+import { requireAdmin } from './_lib/auth.js';
 
 async function provincesByConference() {
   const { rows } = await query('SELECT conference_id, province FROM conference_provinces ORDER BY province ASC');
@@ -22,6 +23,8 @@ export default async function handler(req, res) {
   } catch { /* ignore */ }
 
   try {
+    if (method !== 'GET' && !(await requireAdmin(req, res))) return;
+
     if (method === 'GET') {
       const id = toIntOrNull(first(q.id));
       const baseSelect = `

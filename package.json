@@ -8,8 +8,11 @@
     "dev": "vercel dev",
     "build": "vite build",
     "preview": "vite preview",
-    "seed": "node scripts/seed.mjs",
-    "build:seed": "node scripts/build-seed.mjs"
+    "serve": "node --env-file-if-exists=.env scripts/serve.mjs",
+    "seed": "node --env-file-if-exists=.env scripts/seed.mjs",
+    "build:seed": "node scripts/build-seed.mjs",
+    "test": "node --env-file-if-exists=.env --test tests/",
+    "test:e2e": "node --env-file-if-exists=.env tests/e2e.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",

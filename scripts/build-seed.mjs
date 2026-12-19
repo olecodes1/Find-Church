@@ -46,9 +46,9 @@ lines.push(areas.map((a) =>
 lines.push('');
 
 lines.push('-- Churches (with location enrichment)');
-lines.push(`INSERT INTO churches (church_id, district_id, conference_id, area_id, local_church_name, local_church_president_name, local_church_director_name, address, city, province, latitude, longitude, pastor_name, contact_phone, contact_email, status, created_at) VALUES`);
+lines.push(`INSERT INTO churches (church_id, district_id, conference_id, area_id, local_church_name, local_church_president_name, local_church_director_name, address, city, province, latitude, longitude, pastor_name, contact_phone, contact_email, members, status, created_at) VALUES`);
 lines.push(churches.map((c) =>
-  `(${q(c.church_id)}, ${q(c.district_id)}, ${q(c.conference_id)}, ${q(c.area_id)}, ${q(c.local_church_name)}, ${q(c.local_church_president_name)}, ${q(c.local_church_director_name)}, ${q(c.address)}, ${q(c.city)}, ${q(c.province)}, ${q(c.latitude)}, ${q(c.longitude)}, ${q(c.pastor_name)}, ${q(c.contact_phone)}, ${q(c.contact_email)}, ${q(c.status)}, ${q(c.created_at)})`
+  `(${q(c.church_id)}, ${q(c.district_id)}, ${q(c.conference_id)}, ${q(c.area_id)}, ${q(c.local_church_name)}, ${q(c.local_church_president_name)}, ${q(c.local_church_director_name)}, ${q(c.address)}, ${q(c.city)}, ${q(c.province)}, ${q(c.latitude)}, ${q(c.longitude)}, ${q(c.pastor_name)}, ${q(c.contact_phone)}, ${q(c.contact_email)}, ${q(c.members)}, ${q(c.status)}, ${q(c.created_at)})`
 ).join(',\n') + ';');
 lines.push('');
 

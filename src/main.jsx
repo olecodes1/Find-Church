@@ -5,6 +5,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import 'leaflet/dist/leaflet.css';
 import './styles.css';
+import './glass.css';
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(

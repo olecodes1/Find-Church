@@ -144,6 +144,10 @@ export default function ChurchModal({ churchId, onClose }) {
                 <div className="fw-bold text-dark">{church.pastor_name || 'Not assigned'}</div>
               </div>
               <div className="col-sm-6">
+                <div className="text-secondary fw-semibold">Members</div>
+                <div className="fw-bold text-dark">{church.members !== null && church.members !== undefined ? church.members : 'Not recorded'}</div>
+              </div>
+              <div className="col-sm-6">
                 <div className="text-secondary fw-semibold">Contact Phone</div>
                 {church.contact_phone ? (
                   <a href={`tel:${church.contact_phone}`} className="text-success fw-bold text-decoration-none">

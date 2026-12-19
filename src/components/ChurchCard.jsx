@@ -28,6 +28,9 @@ export default function ChurchCard({ church, onClick }) {
           <div className="leadership-section rounded p-2 mb-3 bg-light border small">
             <div className="mb-1"><span className="text-secondary fw-semibold">President:</span> {president}</div>
             <div><span className="text-secondary fw-semibold">Director:</span> {director}</div>
+            {church.members !== null && church.members !== undefined && (
+              <div><span className="text-secondary fw-semibold">Members:</span> {church.members}</div>
+            )}
           </div>
           <div className="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
             <span className="text-success small fw-semibold"><i className="bi bi-info-circle me-1"></i> Details &amp; Directions</span>

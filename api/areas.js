@@ -1,5 +1,6 @@
 import { query, dbErrorResponse } from './_lib/db.js';
 import { json, error, handleOptions, getInput, clean, toIntOrNull, first } from './_lib/http.js';
+import { requireAdmin } from './_lib/auth.js';
 
 const AREA_SORT = `CASE WHEN a.area_name ~ '^[0-9]+$' THEN a.area_name::int END ASC NULLS LAST, a.area_name ASC`;
 
@@ -14,6 +15,8 @@ export default async function handler(req, res) {
   } catch { /* ignore */ }
 
   try {
+    if (method !== 'GET' && !(await requireAdmin(req, res))) return;
+
     if (method === 'GET') {
       const id = toIntOrNull(first(q.id));
       const baseSelect = `
@@ -89,6 +92,9 @@ export default async function handler(req, res) {
 
       const has = (key) => Object.prototype.hasOwnProperty.call(data, key);
       const confId = clean(data.conference_id) ? toIntOrNull(data.conference_id) : existing.conference_id;
+      if (confId === null) return error(res, 'Specified conference does not exist', 404);
+      const conf = await query('SELECT conference_id FROM conferences WHERE conference_id = $1', [confId]);
+      if (!conf.rows.length) return error(res, 'Specified conference does not exist', 404);
       const areaName = clean(data.area_name) || existing.area_name;
       const president = has('area_president_name') ? clean(data.area_president_name) : existing.area_president_name;
       const director = has('area_director_name') ? clean(data.area_director_name) : existing.area_director_name;
